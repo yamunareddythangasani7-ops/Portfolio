@@ -144,18 +144,21 @@ export interface ProfileConfig {
   };
 }
 
+const BASE_URL = import.meta.env?.BASE_URL ?? '/';
+const assetUrl = (filename: string) => `${BASE_URL}src/assets/images/${filename}`;
+
 export const PORTFOLIO_ASSETS = {
-  heroCharacter: '/src/assets/images/twilight_hero_yamuna.jpg',
-  aboutPortrait: '/src/assets/images/twilight_about_yamuna.jpg',
-  aboutAiFocus: '/src/assets/images/twilight_about_ai.jpg',
-  aboutCraft: '/src/assets/images/twilight_about_craft.jpg',
-  aboutVision: '/src/assets/images/twilight_about_vision.jpg',
-  skillsLaptop: '/src/assets/images/twilight_skills_laptop.jpg',
-  journeyCube: '/src/assets/images/twilight_journey_cube.jpg',
-  lavenderCorner: '/src/assets/images/twilight_lavender_corner.jpg',
-  projectMlGarden: '/src/assets/images/twilight_project_ml.jpg',
-  projectDataObservatory: '/src/assets/images/twilight_project_data.jpg',
-  projectWebSanctuary: '/src/assets/images/twilight_project_web.jpg',
+  heroCharacter: assetUrl('twilight_hero_yamuna.jpg'),
+  aboutPortrait: assetUrl('twilight_about_yamuna.jpg'),
+  aboutAiFocus: assetUrl('twilight_about_ai.jpg'),
+  aboutCraft: assetUrl('twilight_about_craft.jpg'),
+  aboutVision: assetUrl('twilight_about_vision.jpg'),
+  skillsLaptop: assetUrl('twilight_skills_laptop.jpg'),
+  journeyCube: assetUrl('twilight_journey_cube.jpg'),
+  lavenderCorner: assetUrl('twilight_lavender_corner.jpg'),
+  projectMlGarden: assetUrl('twilight_project_ml.jpg'),
+  projectDataObservatory: assetUrl('twilight_project_data.jpg'),
+  projectWebSanctuary: assetUrl('twilight_project_web.jpg'),
 } as const;
 
 export const PROFILE: ProfileConfig = {
