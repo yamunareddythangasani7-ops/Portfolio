@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+@theme {
+  /* Midnight Lavender Twilight Palette */
+  --color-void: #090512;
+  --color-twilight: #0e081b;
+  --color-plum: #140b26;
+  --color-plum-elevated: #1c1034;
+  --color-lavender: #c89bff;
+  --color-lavender-bright: #dcbfff;
+  --color-orchid: #9f6bff;
+  --color-blush: #e8b8ff;
+  --color-moonlight: #f6f2ff;
+  --color-lilac-mist: #d4c9e8;
+  --color-dusty-lilac: #a697c4;
+
+  /* Typography */
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Dancing Script", "Caveat", cursive;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    background-color: #090512;
+    color: #f6f2ff;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #090512;
+    color: #f6f2ff;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c89bff;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Twilight Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(26, 15, 46, 0.82) 0%,
+    rgba(16, 9, 31, 0.88) 55%,
+    rgba(13, 7, 26, 0.94) 100%
+  );
+  border: 1px solid rgba(200, 155, 255, 0.14);
+  box-shadow:
+    0 20px 56px rgba(4, 2, 10, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(24, 14, 44, 0.76) 0%,
+    rgba(14, 8, 27, 0.9) 100%
+  );
+  border: 1px solid rgba(200, 155, 255, 0.12);
+  box-shadow:
+    0 16px 40px rgba(3, 1, 9, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.glass-badge {
+  background: rgba(159, 107, 255, 0.1);
+  border: 1px solid rgba(200, 155, 255, 0.22);
+}
+
+.btn-lavender-glow {
+  background: linear-gradient(135deg, #d6b6ff 0%, #c193f7 100%);
+  color: #120820;
+  box-shadow:
+    0 6px 18px rgba(10, 4, 20, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-lavender-glow:hover {
+  background: linear-gradient(135deg, #e1c8ff 0%, #cca4fa 100%);
+  box-shadow:
+    0 8px 24px rgba(159, 107, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.text-lavender-gradient {
+  background: linear-gradient(125deg, #f3e8ff 0%, #d2a8ff 42%, #b07cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.border-lavender-glow {
+  box-shadow:
+    0 0 0 1px rgba(200, 155, 255, 0.16),
+    0 22px 60px rgba(3, 1, 9, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Horizontal Sticky Stacking Cards Surface (solid opaque twilight fill to prevent bleed-through) */
+.stack-glass-card {
+  background: linear-gradient(
+    145deg,
+    #1b1031 0%,
+    #120a24 52%,
+    #0b0616 100%
+  );
+  border: 1px solid rgba(200, 155, 255, 0.2);
+  box-shadow:
+    0 -12px 32px rgba(5, 2, 12, 0.55),
+    0 24px 64px rgba(3, 1, 9, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.stack-glass-card:hover {
+  border-color: rgba(200, 155, 255, 0.36);
+}
+
+.about-stack-section {
+  --stack-base: 80px;
+  --stack-step: 34px;
+}
+
+@media (min-width: 640px) {
+  .about-stack-section {
+    --stack-base: 82px;
+    --stack-step: 38px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-stack-section {
+    --stack-base: 86px;
+    --stack-step: 42px;
+  }
+}
+
+.about-stack-slot {
+  position: relative;
+  pointer-events: none;
+  margin-bottom: 24px;
+}
+
+@media (min-height: 620px) {
+  .about-stack-slot[data-expanded='false'] {
+    position: sticky;
+    top: calc(var(--stack-base) + var(--stack-index, 0) * var(--stack-step));
+    margin-bottom: 0;
+  }
+}
+
+.about-stack-card-inner {
+  pointer-events: auto;
+  transform-origin: center top;
+  transform: translate3d(0, 0, 0) scale(var(--stack-scale, 1));
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.about-stack-dim {
+  opacity: var(--stack-dim, 0);
+  transition: opacity 0.18s ease-out;
+}
+
+/* Keyframes */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fireflyDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.08;
+  }
+  35% {
+    opacity: 0.38;
+  }
+  65% {
+    transform: translate3d(14px, -22px, 0) scale(1.02);
+    opacity: 0.28;
+  }
+  85% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes wingBeat {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.34;
+  }
+}
+
+@keyframes roleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollCue {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle var(--tw-dur, 4.2s) ease-in-out infinite;
+  animation-delay: var(--tw-delay, 0s);
+}
+
+.animate-firefly {
+  animation: fireflyDrift var(--ff-dur, 8.6s) ease-in-out infinite;
+  animation-delay: var(--ff-delay, 0s);
+}
+
+.animate-wing {
+  animation: wingBeat 0.48s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-orbit-pulse {
+  animation: orbitPulse 7s ease-in-out infinite;
+}
+
+.animate-role-in {
+  animation: roleFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2.4s ease-in-out infinite;
+}
+
+/* Seamless radial feather masks for #090512 canvas blending */
+.mask-blend-hero {
+  -webkit-mask-image: radial-gradient(
+    ellipse 64% 62% at 50% 52%,
+    rgba(0, 0, 0, 1) 62%,
+    rgba(0, 0, 0, 0.88) 78%,
+    rgba(0, 0, 0, 0.3) 91%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 64% 62% at 50% 52%,
+    rgba(0, 0, 0, 1) 62%,
+    rgba(0, 0, 0, 0.88) 78%,
+    rgba(0, 0, 0, 0.3) 91%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.mask-blend-accent {
+  -webkit-mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(0, 0, 0, 1) 54%,
+    rgba(0, 0, 0, 0.85) 72%,
+    rgba(0, 0, 0, 0.25) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(0, 0, 0, 1) 54%,
+    rgba(0, 0, 0, 0.85) 72%,
+    rgba(0, 0, 0, 0.25) 88%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.mask-blend-flora {
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 78% at 15% 88%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0.65) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 78% at 15% 88%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0.65) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Custom subtle lavender scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090512;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d1b4e;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7b52b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-twinkle,
+  .animate-firefly,
+  .animate-wing,
+  .animate-orbit-pulse,
+  .animate-role-in,
+  .animate-scroll-cue {
+    animation: none !important;
+  }
+
+  .about-stack-card-inner {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-stack-dim {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
